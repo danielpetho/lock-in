@@ -49,6 +49,8 @@ export default function RippedPaper({
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Random rotation is set after mount on purpose to avoid an SSR hydration mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRotation(Math.random() * 10 - 5);
   }, []);
 
